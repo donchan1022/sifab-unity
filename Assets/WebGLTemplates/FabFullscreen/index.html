@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #09121d;
+            color: #eef6ff;
+            font: 14px Inter, system-ui, sans-serif;
+        }
+
+        #unity-container {
+            position: fixed;
+            inset: 0;
+            background: #09121d;
+        }
+
+        #unity-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        #unity-status {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(280px, calc(100% - 48px));
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        #unity-progress {
+            width: 100%;
+            margin-top: 12px;
+            accent-color: #48b9d5;
+        }
+
+        #unity-warning {
+            position: absolute;
+            top: 72px;
+            left: 50%;
+            width: min(480px, calc(100% - 48px));
+            transform: translateX(-50%);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        #unity-warning p {
+            padding: 8px 12px;
+            background: #3b2c1e;
+            border: 1px solid #a9844b;
+        }
+
+        #unity-fullscreen {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: 1px solid #3b6075;
+            border-radius: 4px;
+            background: #101f2e;
+            color: #c9edf8;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #unity-fullscreen:hover, #unity-fullscreen:focus-visible {
+            border-color: #55d6ef;
+        }
+    </style>
+</head>
+<body>
+    <main id="unity-container">
+        <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}"
+                tabindex="-1" aria-label="{{{ PRODUCT_NAME }}}"></canvas>
+        <div id="unity-status" role="status">
+            <div id="unity-status-text">Loading FAB</div>
+            <progress id="unity-progress" max="1" value="0" aria-label="Loading progress"></progress>
+        </div>
+        <div id="unity-warning" aria-live="polite"></div>
+        <button id="unity-fullscreen" type="button" aria-label="Full screen"
+                title="Full screen" hidden>⛶</button>
+    </main>
+    <script>
+        const canvas = document.getElementById("unity-canvas");
+        const status = document.getElementById("unity-status");
+        const statusText = document.getElementById("unity-status-text");
+        const progress = document.getElementById("unity-progress");
+        const warnings = document.getElementById("unity-warning");
+        const fullscreen = document.getElementById("unity-fullscreen");
+
+        function showError(message) {
+            status.hidden = false;
+            statusText.textContent = message;
+            progress.hidden = true;
+        }
+
+        function showBanner(message, type) {
+            if (type === "error") {
+                showError(message);
+                return;
+            }
+            const notice = document.createElement("p");
+            notice.textContent = message;
+            warnings.append(notice);
+            setTimeout(() => notice.remove(), 5000);
+        }
+
+        const config = {
+            arguments: [],
+            dataUrl: "Build/{{{ DATA_FILENAME }}}",
+            frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+            workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+            codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+            symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+            productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+            productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+            matchWebGLToCanvasSize: true,
+            showBanner
+        };
+
+        const loader = document.createElement("script");
+        loader.src = "Build/{{{ LOADER_FILENAME }}}";
+        loader.addEventListener("load", () => {
+            createUnityInstance(canvas, config, value => { progress.value = value; })
+                .then(unityInstance => {
+                    if (!progress.hidden) status.hidden = true;
+                    fullscreen.hidden = !document.fullscreenEnabled;
+                    fullscreen.addEventListener("click", () => unityInstance.SetFullscreen(1));
+                })
+                .catch(error => showError(String(error)));
+        });
+        loader.addEventListener("error", () => showError("The Unity loader could not be opened."));
+        document.body.append(loader);
+    </script>
+</body>
+</html>

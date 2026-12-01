@@ -1,0 +1,32 @@
+# Unity-generated files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ww]indows_[Bb]uild/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pdb
+*.mdb
+*.log
+
+# Local configuration and exports
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.mp4
+*.mov
+*.webm
+*.zip
+.DS_Store
+Thumbs.db

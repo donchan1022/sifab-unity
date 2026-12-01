@@ -1,0 +1,82 @@
+{
+  "sourceSha": {
+    "topology.json": "21933e137de272f387483e2bd0fe78b5961c490c399ab306510e2b893d0ef20b",
+    "oht.jsonl": "25297782db978b3f1a60fcfcb7e646e40ebababd9b4ae68c2d8bdf6419fbbcb0",
+    "events.jsonl": "e800cbeff078280f2e917105beb8919b7ba3429bfb811d19274fe237d24a9e3b"
+  },
+  "sourceRunId": "oht-mvp-seed7",
+  "originalSourceCommit": "63c3d3b27c2816ebe4bc9168c92d699db15fa93b",
+  "counts": {
+    "equipment": 1098,
+    "rails": 3424,
+    "vehicles": 200,
+    "events": 2902,
+    "unresolvedPaths": 0,
+    "completedAtEnd": 10,
+    "tracksFrameCount": 2971
+  },
+  "verificationSamples": [
+    {
+      "t": 500,
+      "delivered": 0,
+      "faulted": [
+        "oht:0170"
+      ],
+      "oht0170": {
+        "rail": "rl_InterBay1_57_46",
+        "x": -94.52880249999998,
+        "z": 70.83333350000001,
+        "status": "faulted",
+        "lot": "HotLot_3:0"
+      }
+    },
+    {
+      "t": 545,
+      "delivered": 0,
+      "faulted": [],
+      "oht0170": {
+        "rail": "rl_InterBay1_57_46",
+        "x": -94.52880249999998,
+        "z": 70.83333350000001,
+        "status": "moving",
+        "lot": "HotLot_3:0"
+      }
+    },
+    {
+      "t": 600,
+      "delivered": 0,
+      "faulted": [],
+      "oht0170": {
+        "rail": "rl_InterBay2_319_318",
+        "x": -148.57341749999998,
+        "z": -2.083333499999995,
+        "status": "moving",
+        "lot": "HotLot_3:0"
+      }
+    },
+    {
+      "t": 650,
+      "delivered": 0,
+      "faulted": [],
+      "oht0170": {
+        "rail": "rl_A13_4_5",
+        "x": 34.41555150000002,
+        "z": -18.01791949999999,
+        "status": "unloading",
+        "lot": "HotLot_3:0"
+      }
+    },
+    {
+      "t": 1800,
+      "delivered": 10,
+      "faulted": [],
+      "oht0170": {
+        "rail": "rl_A13_33_34",
+        "x": 28.44580450000001,
+        "z": -55.208333499999995,
+        "status": "idle",
+        "lot": "HotLot_3:0"
+      }
+    }
+  ]
+}
